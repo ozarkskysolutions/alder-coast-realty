@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alder & Coast Realty</title>
+
+  <style>
+    :root {
+      --ink: #17211d;
+      --sage: #7f8f7a;
+      --cream: #f4efe6;
+      --sand: #d8c7ad;
+      --gold: #b69058;
+      --white: #ffffff;
+      --muted: #6d756f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 90%);
+      margin: auto;
+    }
+
+    nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 20;
+      padding: 20px 0;
+      background: rgba(244, 239, 230, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(23, 33, 29, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 26px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .hero {
+      padding: 140px 0 80px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(3.3rem, 8vw, 7.3rem);
+      line-height: 0.9;
+      letter-spacing: -0.075em;
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.15rem;
+      margin-bottom: 32px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--cream);
+      font-weight: 800;
+      font-size: 0.88rem;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .btn.secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .hero-image {
+      min-height: 620px;
+      border-radius: 180px 180px 18px 18px;
+      background:
+        linear-gradient(rgba(23, 33, 29, 0.04), rgba(23, 33, 29, 0.15)),
+        url("https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1200&q=80")
+        center/cover;
+      position: relative;
+      box-shadow: 28px 28px 0 var(--sand);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: -38px;
+      bottom: 42px;
+      background: var(--white);
+      padding: 24px;
+      width: 250px;
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(23, 33, 29, 0.18);
+    }
+
+    .floating-card strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .floating-card span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .stats {
+      padding: 34px 0;
+      border-top: 1px solid rgba(23, 33, 29, 0.12);
+      border-bottom: 1px solid rgba(23, 33, 29, 0.12);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 2.5rem;
+      color: var(--ink);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-head h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      line-height: 0.92;
+      letter-spacing: -0.065em;
+      font-weight: 500;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 360px;
+    }
+
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .property {
+      background: var(--white);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(23, 33, 29, 0.08);
+    }
+
+    .property-img {
+      height: 280px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .property-info {
+      padding: 24px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .property h3 {
+      font-family: Georgia, serif;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .property p {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    .meta {
+      display: flex;
+      gap: 16px;
+      color: var(--ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .split {
+      background: var(--ink);
+      color: var(--cream);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .split-image {
+      min-height: 520px;
+      background:
+        linear-gradient(rgba(23, 33, 29, 0.04), rgba(23, 33, 29, 0.18)),
+        url("https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=80")
+        center/cover;
+      border-radius: 22px;
+    }
+
+    .split h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.07em;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .split p {
+      color: #cbd3cc;
+      margin-bottom: 26px;
+      max-width: 560px;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature {
+      padding: 18px 0;
+      border-top: 1px solid rgba(244, 239, 230, 0.18);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .feature span {
+      color: var(--sand);
+    }
+
+    .cta {
+      text-align: center;
+      background: var(--sand);
+    }
+
+    .cta h2 {
+      font-family: Georgia, serif;
+      font-size: clamp(3rem, 7vw, 6.8rem);
+      line-height: 0.88;
+      letter-spacing: -0.075em;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .cta p {
+      color: #584f43;
+      max-width: 620px;
+      margin: 0 auto 32px;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      background: var(--ink);
+      color: var(--sand);
+      padding: 28px 0;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hero-grid,
+      .property-grid,
+      .split-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image {
+        min-height: 420px;
+        border-radius: 90px 90px 18px 18px;
+        box-shadow: 12px 12px 0 var(--sand);
+      }
+
+      .floating-card {
+        left: 18px;
+        bottom: 18px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">Alder & Coast Realty</a>
+
+      <div class="nav-links">
+        <a href="#listings">Listings</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="nav-cta" href="#contact">Private Showing</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Luxury Homes / Coastal Living / Private Sales</div>
+          <h1>Find the home that feels rare.</h1>
+          <p>
+            Alder & Coast Realty represents distinctive homes, refined spaces,
+            and elevated living for buyers and sellers who value discretion,
+            design, and detail.
+          </p>
+
+          <div class="buttons">
+            <a class="btn" href="#listings">Explore Listings</a>
+            <a class="btn secondary" href="#contact">Schedule Consultation</a>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="floating-card">
+            <strong>$42M+</strong>
+            <span>in curated luxury property volume</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="container stats-grid">
+        <div class="stat">
+          <strong>28</strong>
+          <span>Private listings represented</span>
+        </div>
+        <div class="stat">
+          <strong>14</strong>
+          <span>Neighborhoods served</span>
+        </div>
+        <div class="stat">
+          <strong>96%</strong>
+          <span>List-to-close success rate</span>
+        </div>
+        <div class="stat">
+          <strong>5★</strong>
+          <span>Client experience rating</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="listings">
+      <div class="container">
+        <div class="section-head">
+          <h2>Featured residences.</h2>
+          <p>
+            A selection of elevated homes designed for comfort, privacy,
+            entertaining, and everyday luxury.
+          </p>
+        </div>
+
+        <div class="property-grid">
+          <article class="property">
+            <div
+              class="property-img"
+              style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80')"
+            ></div>
+            <div class="property-info">
+              <div class="price">$2,850,000</div>
+              <h3>Harbor View Estate</h3>
+              <p>Open-plan residence with panoramic views and refined interiors.</p>
+              <div class="meta">
+                <span>5 Beds</span>
+                <span>4.5 Baths</span>
+                <span>5,200 Sq Ft</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="property">
+            <div
+              class="property-img"
+              style="background-image:url('https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1000&q=80')"
+            ></div>
+            <div class="property-info">
+              <div class="price">$1,975,000</div>
+              <h3>The Linden House</h3>
+              <p>Warm modern architecture with layered textures and natural light.</p>
+              <div class="meta">
+                <span>4 Beds</span>
+                <span>3.5 Baths</span>
+                <span>3,850 Sq Ft</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="property">
+            <div
+              class="property-img"
+              style="background-image:url('https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=1000&q=80')"
+            ></div>
+            <div class="property-info">
+              <div class="price">$3,400,000</div>
+              <h3>Oak Terrace Villa</h3>
+              <p>Private grounds, elegant entertaining spaces, and timeless finishes.</p>
+              <div class="meta">
+                <span>6 Beds</span>
+                <span>5 Baths</span>
+                <span>6,100 Sq Ft</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="approach" class="split">
+      <div class="container split-grid">
+        <div class="split-image"></div>
+
+        <div>
+          <div class="eyebrow">Our Approach</div>
+          <h2>Quiet confidence. Precise guidance.</h2>
+          <p>
+            Buying or selling a remarkable home requires more than exposure.
+            It requires positioning, strategy, discretion, and an eye for what
+            makes a property truly desirable.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature">
+              <strong>Private Market Strategy</strong>
+              <span>01</span>
+            </div>
+            <div class="feature">
+              <strong>Curated Buyer Matching</strong>
+              <span>02</span>
+            </div>
+            <div class="feature">
+              <strong>Premium Visual Presentation</strong>
+              <span>03</span>
+            </div>
+            <div class="feature">
+              <strong>Negotiation & Closing Support</strong>
+              <span>04</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="cta">
+      <div class="container">
+        <h2>Your next address deserves intention.</h2>
+        <p>
+          Schedule a private consultation to discuss buying, selling,
+          or positioning a distinctive property.
+        </p>
+        <a class="btn" href="mailto:hello@aldercoastrealty.com">Schedule Private Showing</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> Alder & Coast Realty</div>
+      <div>Luxury Real Estate Concept Site</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
